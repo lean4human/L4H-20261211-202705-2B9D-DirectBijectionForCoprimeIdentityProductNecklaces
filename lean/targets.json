@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202705-2B9D-DirectBijectionForCoprimeIdentityProductNecklaces",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_n$ act on $G^n$ by cyclic rotation, with the generating right shift $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$. The subset $X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1\\cdots a_n=1\\}$ is invariant under this action. The product is taken in the displayed order. The orbits in $G^n/C_n$ are the ordinary necklaces with colors in $G$, and the orbits in $X_n(G)/C_n$ are the identity-product necklaces.\n\nConstruct a direct bijection $G^n/C_n\\longleftrightarrow G\\times(X_n(G)/C_n)$. For the formal target, give a bijection $E\\colon G^n\\longrightarrow G\\times X_n(G)$ on ordered tuples that induces the required bijection. If $E(a)=(g,b)$, require $E(\\rho^k a)=(g,\\rho^k b)$ for every rotation $\\rho^k$, where $\\rho$ is the generating right shift.",
+          "title": "A direct bijection for identity-product necklaces in the coprime case",
+          "value": "An inverse pair of maps on ordered tuples that commutes with rotation gives the requested bijection on necklaces and explains the factor of the group order. The construction applies to noncommutative finite groups as well."
+        },
+        "zh": {
+          "statement": "循环群 $C_n$ 通过旋转作用在 $G^n$ 上，生成元的右移为 $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$。子集 $X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1\\cdots a_n=1\\}$ 在此作用下保持不变。乘积按所写顺序计算。$G^n/C_n$ 的元素是以 $G$ 为颜色集合的普通项链，$X_n(G)/C_n$ 的元素是乘积为单位元的项链。\n\n构造直接双射 $G^n/C_n\\longleftrightarrow G\\times(X_n(G)/C_n)$。在形式化目标中，给出有序元组之间的双射 $E\\colon G^n\\longrightarrow G\\times X_n(G)$，使其诱导所求的双射。若 $E(a)=(g,b)$，则对每次旋转 $\\rho^k$ 都要求 $E(\\rho^k a)=(g,\\rho^k b)$，其中 $\\rho$ 是生成元的右移。",
+          "title": "互素情形下乘积为单位元的项链的直接双射",
+          "value": "有序元组上的互逆映射与旋转相容，因此诱导所求的项链双射，并解释计数中群阶这个因子。构造也适用于非交换有限群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darij Grinberg",
+          "Peter Mao"
+        ],
+        "locator": "Section Ten, final paragraph on printed page thirty-two, immediately before Further directions.",
+        "path": "README.md",
+        "prior_credit": "Darij Grinberg and Peter Mao posed the construction in the final paragraph of Section Ten. Their Theorem Three dot One establishes the cyclic count, and Theorem Seven dot One gives a bijection with homogeneous necklaces.",
+        "revision": "64d00fd6878f48cbffb7db412926695170089131",
+        "sha256": "556774b7b6fc8abc9c64b5481b126ca944981d9fbbc7a8c90a2617ad4e67684c"
+      },
+      "state": "preparing",
+      "target_digest": "ff09f4467dfed41569ccb4de7800d81ef4da2d5d78e43c93b3b304e871ea3bb9"
+    }
+  }
 }
