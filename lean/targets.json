@@ -24,6 +24,30 @@
           "value": "有序元组上的互逆映射与旋转相容，因此诱导所求的项链双射，并解释计数中群阶这个因子。构造也适用于非交换有限群。"
         }
       },
+      "review": {
+        "boundary_cases": "长度一时单位元乘积字只有 [1]，群标签对应输入的唯一字母。平凡群的所有正长度均在范围内。周期字可有非平凡旋转稳定子，其差分提升仍受该稳定子固定。",
+        "correspondence": {
+          "conclusion": "取普通旋转轨道的集合与 G 乘以单位元乘积旋转轨道的集合。所求直接双射在冻结目标中由有序字上的 Equiv 及旋转相容等式给出。",
+          "correspondence": "对旋转相容的 e，送 [a] 到 (g,[b])，其中 e(a)=(g,b)。用 e 的逆将 (g,[b]) 送回 [a]。逆映射的旋转相容由 e 的单射性推出。右移和左移互逆，遍历全部幂得到相同的作用条件。",
+          "definitions": "第 2 页定义普通项链为元组的旋转轨道。第 3 至 4 页定义 2.1 与 2.3 给出有序乘积等于单位元的元组、右移及轨道。有限群的元素可作为普通项链颜色的标签。",
+          "hypotheses": "对每个有限群 G 和每个与群阶互素的正长度 n 提出构造。Nat.card G 表示群阶，Nat.Coprime 的两个参数可由互素的对称性互换。",
+          "reviewer": "site-review-aOpvPIiE_9bjd9WeHKo_de5WfpG3wM_iCxqRN7222eg",
+          "scope": "等变提升要求保留旋转稳定子。令差分字第 i 项为 aᵢ₋₁⁻¹aᵢ，其纤维由逐项左乘自由且传递地作用。若阶为 m 的旋转固定差分字，则该旋转把任一提升变成逐项左乘 h 的提升，迭代 m 次得到 hᵐ=1。m 整除 n，h 的阶也整除群阶，故 h=1。给有限群选定全序，每个差分旋转轨道取字典序最小字，并用末项为 1 的唯一提升开始，按旋转延拓便得到良定义的截面。原字相对该截面的唯一左乘因子是所需群标签。这说明元组形式覆盖原文的全部参数。",
+          "source_statement": "arXiv:2405.08937v4 正文第 32 页第十节末段说明，群阶与长度互素时，单位元乘积项链数等于普通项链数除以群阶，并邀读者找出 “a simple direct bijection, which we invite the reader to find.”"
+        },
+        "dependencies": "原文第 2 至 4 页给出普通项链、单位元乘积字和循环作用。定理 3.1 及其第 8 至 11 页证明提供计数。定理 7.1 及其第 16 至 22 页证明提供相邻差分和齐次轨道双射。冻结目标以 Mathlib 的群、有限类型、列表、互素和等价表示这些对象。",
+        "domains": "Words 包含一切长度为 n 的群元素列表。IdentityWords 在同一长度条件下加入有序乘积等于单位元的条件。两类项链都按循环旋转取轨道。",
+        "evidence": {
+          "audit_sha256": "854579dbfe61fd003f001d2b0a788d5a75b8922de2bc13c97c44aa70f7a5cfdf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "99b59a9d134cf61695cc124804265c0f9fa90514666344679d78c00d9161a76d"
+        },
+        "nonvacuity": "每个有限群都允许 n=1，所有合格长度都包含全单位元字。以三次对称群与长度五为例，参数域实际含非交换群。",
+        "preparer": "site-publication-d6450f5a1cb52725435168924bf613ab41f52f3c",
+        "reviewer": "site-review-aOpvPIiE_9bjd9WeHKo_de5WfpG3wM_iCxqRN7222eg",
+        "source_sha256": "c3047305fa9a2c280e27cfa6afa4f8ba02efea26ba926590db8024efd16f96b2",
+        "target_digest": "ff09f4467dfed41569ccb4de7800d81ef4da2d5d78e43c93b3b304e871ea3bb9"
+      },
       "source": {
         "authors": [
           "Darij Grinberg",
@@ -35,7 +59,7 @@
         "revision": "d6450f5a1cb52725435168924bf613ab41f52f3c",
         "sha256": "c3047305fa9a2c280e27cfa6afa4f8ba02efea26ba926590db8024efd16f96b2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff09f4467dfed41569ccb4de7800d81ef4da2d5d78e43c93b3b304e871ea3bb9"
     }
   }
