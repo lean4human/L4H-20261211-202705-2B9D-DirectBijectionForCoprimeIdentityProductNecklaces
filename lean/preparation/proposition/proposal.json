@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group with identity $1$.",
+      "id": "finite-group",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G] (n : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a finite group with identity $1$. Let $n$ be a positive integer with $\\gcd(n,|G|)=1$.",
+      "id": "positive-length",
+      "lean_fragment": "0 < n → Nat.Coprime (Nat.card G) n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a finite group with identity $1$. Let $n$ be a positive integer with $\\gcd(n,|G|)=1$.",
+      "id": "coprime",
+      "lean_fragment": "Nat.Coprime (Nat.card G) n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n$ act on $G^n$ by cyclic rotation, with the generating right shift $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$.",
+      "id": "ordinary-words-and-rotations",
+      "lean_fragment": "let Words := {w : List G // w.length = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subset $X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1\\cdots a_n=1\\}$ is invariant under this action. The product is taken in the displayed order.",
+      "id": "identity-words",
+      "lean_fragment": "let IdentityWords := {w : List G // w.length = n ∧ w.prod = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct a direct bijection $G^n/C_n\\longleftrightarrow G\\times(X_n(G)/C_n)$. For the formal target, give a bijection $E\\colon G^n\\longrightarrow G\\times X_n(G)$ on ordered tuples that induces the required bijection.",
+      "id": "bijection-and-descent",
+      "lean_fragment": "∃ e : Words ≃ G × IdentityWords,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $E(a)=(g,b)$, require $E(\\rho^k a)=(g,\\rho^k b)$ for every rotation $\\rho^k$, where $\\rho$ is the generating right shift.",
+      "id": "rotation-equivariance",
+      "lean_fragment": "∀ (w v : Words) (k : ℕ), v.val = w.val.rotate k →\n          (e v).1 = (e w).1 ∧ (e v).2.val = (e w).2.val.rotate k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d6450f5a1cb52725435168924bf613ab41f52f3c",
+  "reading": {
+    "en": {
+      "contribution": "The formal target uses an invertible map on ordered words with a rotation-invariant group label and a rotation-equivariant identity-product word. The resulting maps on rotation orbits cover all coprime lengths for arbitrary finite groups.",
+      "credit": "Darij Grinberg and Peter Mao posed the construction in the fourth arXiv version on printed page 32. Theorem 3.1 establishes the cyclic counting formula. Theorem 7.1 uses adjacent quotients to relate homogeneous necklaces to identity-product necklaces.",
+      "motivation": "The coprime counting formula says that ordinary necklaces occur in a number equal to the group order times the number of identity-product necklaces. The final paragraph of Section Ten asks for a simple direct bijection that explains this factor.",
+      "statement": "Let $C_n$ act on $G^n$ by cyclic rotation, with the generating right shift $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$. The subset $X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1\\cdots a_n=1\\}$ is invariant under this action. The product is taken in the displayed order. The orbits in $G^n/C_n$ are the ordinary necklaces with colors in $G$, and the orbits in $X_n(G)/C_n$ are the identity-product necklaces.\n\nConstruct a direct bijection $G^n/C_n\\longleftrightarrow G\\times(X_n(G)/C_n)$. For the formal target, give a bijection $E\\colon G^n\\longrightarrow G\\times X_n(G)$ on ordered tuples that induces the required bijection. If $E(a)=(g,b)$, require $E(\\rho^k a)=(g,\\rho^k b)$ for every rotation $\\rho^k$, where $\\rho$ is the generating right shift.",
+      "title": "A direct bijection for identity-product necklaces in the coprime case"
+    },
+    "zh": {
+      "contribution": "形式化目标给出有序字上的互逆映射。群标签在旋转下保持固定，单位元乘积字随输入同步旋转，所得项链双射适用于任意有限群及其所有互素正长度。",
+      "credit": "Darij Grinberg 与 Peter Mao 在 arXiv 第四版正文第 32 页提出构造。定理 3.1 给出循环轨道计数公式，定理 7.1 通过相邻元素取商把齐次项链与单位元乘积项链对应起来。",
+      "motivation": "互素计数公式表明，普通项链数等于群阶乘以单位元乘积项链数。第十节末段请读者用简单的直接双射解释这个群阶因子。",
+      "statement": "循环群 $C_n$ 通过旋转作用在 $G^n$ 上，生成元的右移为 $(a_1,\\ldots,a_n)\\mapsto(a_n,a_1,\\ldots,a_{n-1})$。子集 $X_n(G)=\\{(a_1,\\ldots,a_n)\\in G^n:a_1\\cdots a_n=1\\}$ 在此作用下保持不变。乘积按所写顺序计算。$G^n/C_n$ 的元素是以 $G$ 为颜色集合的普通项链，$X_n(G)/C_n$ 的元素是乘积为单位元的项链。\n\n构造直接双射 $G^n/C_n\\longleftrightarrow G\\times(X_n(G)/C_n)$。在形式化目标中，给出有序元组之间的双射 $E\\colon G^n\\longrightarrow G\\times X_n(G)$，使其诱导所求的双射。若 $E(a)=(g,b)$，则对每次旋转 $\\rho^k$ 都要求 $E(\\rho^k a)=(g,\\rho^k b)$，其中 $\\rho$ 是生成元的右移。",
+      "title": "互素情形下乘积为单位元的项链的直接双射"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202705-2B9D-DirectBijectionForCoprimeIdentityProductNecklaces",
+  "review_scope": {
+    "boundary_cases": "长度一时单位元乘积字只有 [1]，群标签对应输入的唯一字母。平凡群的所有正长度均在范围内。周期字可有非平凡旋转稳定子，其差分提升仍受该稳定子固定。",
+    "correspondence": {
+      "conclusion": "取普通旋转轨道的集合与 G 乘以单位元乘积旋转轨道的集合。所求直接双射在冻结目标中由有序字上的 Equiv 及旋转相容等式给出。",
+      "correspondence": "对旋转相容的 e，送 [a] 到 (g,[b])，其中 e(a)=(g,b)。用 e 的逆将 (g,[b]) 送回 [a]。逆映射的旋转相容由 e 的单射性推出。右移和左移互逆，遍历全部幂得到相同的作用条件。",
+      "definitions": "第 2 页定义普通项链为元组的旋转轨道。第 3 至 4 页定义 2.1 与 2.3 给出有序乘积等于单位元的元组、右移及轨道。有限群的元素可作为普通项链颜色的标签。",
+      "hypotheses": "对每个有限群 G 和每个与群阶互素的正长度 n 提出构造。Nat.card G 表示群阶，Nat.Coprime 的两个参数可由互素的对称性互换。",
+      "reviewer": "site-review-aOpvPIiE_9bjd9WeHKo_de5WfpG3wM_iCxqRN7222eg",
+      "scope": "等变提升要求保留旋转稳定子。令差分字第 i 项为 aᵢ₋₁⁻¹aᵢ，其纤维由逐项左乘自由且传递地作用。若阶为 m 的旋转固定差分字，则该旋转把任一提升变成逐项左乘 h 的提升，迭代 m 次得到 hᵐ=1。m 整除 n，h 的阶也整除群阶，故 h=1。给有限群选定全序，每个差分旋转轨道取字典序最小字，并用末项为 1 的唯一提升开始，按旋转延拓便得到良定义的截面。原字相对该截面的唯一左乘因子是所需群标签。这说明元组形式覆盖原文的全部参数。",
+      "source_statement": "arXiv:2405.08937v4 正文第 32 页第十节末段说明，群阶与长度互素时，单位元乘积项链数等于普通项链数除以群阶，并邀读者找出 “a simple direct bijection, which we invite the reader to find.”"
+    },
+    "dependencies": "原文第 2 至 4 页给出普通项链、单位元乘积字和循环作用。定理 3.1 及其第 8 至 11 页证明提供计数。定理 7.1 及其第 16 至 22 页证明提供相邻差分和齐次轨道双射。冻结目标以 Mathlib 的群、有限类型、列表、互素和等价表示这些对象。",
+    "domains": "Words 包含一切长度为 n 的群元素列表。IdentityWords 在同一长度条件下加入有序乘积等于单位元的条件。两类项链都按循环旋转取轨道。",
+    "nonvacuity": "每个有限群都允许 n=1，所有合格长度都包含全单位元字。以三次对称群与长度五为例，参数域实际含非交换群。",
+    "preparer": "site-publication-d6450f5a1cb52725435168924bf613ab41f52f3c",
+    "reviewer": "site-review-aOpvPIiE_9bjd9WeHKo_de5WfpG3wM_iCxqRN7222eg",
+    "source_sha256": "c3047305fa9a2c280e27cfa6afa4f8ba02efea26ba926590db8024efd16f96b2",
+    "target_digest": "ff09f4467dfed41569ccb4de7800d81ef4da2d5d78e43c93b3b304e871ea3bb9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darij Grinberg",
+      "Peter Mao"
+    ],
+    "locator": "Section Ten, final paragraph on printed page thirty-two, immediately before Further directions.",
+    "path": "README.md",
+    "prior_credit": "Darij Grinberg and Peter Mao posed the construction in the final paragraph of Section Ten. Their Theorem Three dot One establishes the cyclic count, and Theorem Seven dot One gives a bijection with homogeneous necklaces.",
+    "revision": "d6450f5a1cb52725435168924bf613ab41f52f3c",
+    "sha256": "c3047305fa9a2c280e27cfa6afa4f8ba02efea26ba926590db8024efd16f96b2"
+  },
+  "source_digest": "c3047305fa9a2c280e27cfa6afa4f8ba02efea26ba926590db8024efd16f96b2",
+  "sources": {
+    "README.md": {
+      "sha256": "c3047305fa9a2c280e27cfa6afa4f8ba02efea26ba926590db8024efd16f96b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Finite G] (n : ℕ),\n    0 < n → Nat.Coprime (Nat.card G) n →\n      let Words := {w : List G // w.length = n}\n      let IdentityWords := {w : List G // w.length = n ∧ w.prod = 1}\n      ∃ e : Words ≃ G × IdentityWords,\n        ∀ (w v : Words) (k : ℕ), v.val = w.val.rotate k →\n          (e v).1 = (e w).1 ∧ (e v).2.val = (e w).2.val.rotate k\n",
+    "state": "preparing",
+    "target_digest": "ff09f4467dfed41569ccb4de7800d81ef4da2d5d78e43c93b3b304e871ea3bb9"
+  },
+  "target_id": "proposition"
+}
