@@ -32,8 +32,8 @@
         "locator": "Section Ten, final paragraph on printed page thirty-two, immediately before Further directions.",
         "path": "README.md",
         "prior_credit": "Darij Grinberg and Peter Mao posed the construction in the final paragraph of Section Ten. Their Theorem Three dot One establishes the cyclic count, and Theorem Seven dot One gives a bijection with homogeneous necklaces.",
-        "revision": "64d00fd6878f48cbffb7db412926695170089131",
-        "sha256": "556774b7b6fc8abc9c64b5481b126ca944981d9fbbc7a8c90a2617ad4e67684c"
+        "revision": "d6450f5a1cb52725435168924bf613ab41f52f3c",
+        "sha256": "c3047305fa9a2c280e27cfa6afa4f8ba02efea26ba926590db8024efd16f96b2"
       },
       "state": "preparing",
       "target_digest": "ff09f4467dfed41569ccb4de7800d81ef4da2d5d78e43c93b3b304e871ea3bb9"
