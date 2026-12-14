@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "平凡群给出单元素字母表，三次对称群则说明非交换乘法也属于同一量词范围。",
+      "clause": "finite-group",
+      "conclusion": "每一个合格有限群都在双射的参数域内，目标使用群元素同时作为普通字母和拆分所得标签。",
+      "definitions": "Group 提供群乘法、逆元与单位元，Finite 使 Nat.card G 计出这个有限群的元素数。",
+      "dependencies": "正文第 3 页第二节开头固定有限群 G 与运算。Lean 由 Group 和 Finite 提供相应对象。",
+      "hypotheses": "原文第二节一开始固定有限群及其单位元。冻结目标的两个类型类恰好明确这些结构。",
+      "nonvacuity": "每个有限群都有单位元，并可取长度一。群的有限性条件具有包括平凡群在内的实际实例。",
+      "quantifiers": "对任意带有 Group 与 Finite 实例的类型 G 量化，有限群的具体乘法和群阶随实例确定。",
+      "scope_and_credit": "Grinberg 与 Mao 的第十节末段沿用任意有限群设定，互素条件依赖该群的实际阶数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时只有恒等旋转，单位元乘积字只有 [1]。零长列表只涉及定义 2.1 的字约定。",
+      "clause": "positive-length",
+      "conclusion": "双射的源和目标都由同一个正长度 n 决定，每对满足互素假设的参数均须给出映射。",
+      "definitions": "n 表示珠数及列表长度，正性使按 n 取模的循环移位对应论文中的 n 元循环群作用。",
+      "dependencies": "正文第 3 页定义 2.3 给出正长度与循环群阶数的一致性。Lean 使用自然数的严格不等式。",
+      "hypotheses": "定义 2.3 从正整数 n 开始定义旋转。第十节的项链计数及构造沿用此正长度条件。",
+      "nonvacuity": "长度一为每个有限群提供合格输入，因为任何正群阶与一互素，且单字元组恒存在。",
+      "quantifiers": "在每个有限群下先量化自然数 n，再以正性和互素性两个前提限制适用的长度。",
+      "scope_and_credit": "正长度来自作者的循环项链定义，定义 2.1 可用于零长字的约定并未扩大该构造邀约。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡群或长度一时互素条件自动成立。合数长度也可使用，例如阶五群的长度六。",
+      "clause": "coprime",
+      "conclusion": "若某差分字被旋转固定，提升上相应的左乘因子的阶整除旋转阶和群阶，因而该因子等于单位元。",
+      "definitions": "Nat.card G 是有限群的基数，Nat.Coprime 表示最大公因数为一，次序互换具有相同含义。",
+      "dependencies": "第十节末段给出互素条件。旋转的阶整除 n，群元素的阶整除群阶，共同使用拉格朗日定理。",
+      "hypotheses": "第 32 页末段明确以群阶和 n 互素为适用条件。该条件限制可出现的旋转与群元素公共阶数。",
+      "nonvacuity": "阶六的三次对称群与长度五满足条件，得出非交换实例。阶五群与长度六给出合数长度实例。",
+      "quantifiers": "互素性对各个候选的有限群与正长度分别判定，保留所有满足最大公因数为一的组合。",
+      "scope_and_credit": "第十节先举阶为 n 加一的循环群例子，再由作者明确扩展到群阶与 n 互素的一般情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "周期字允许存在，具有较短的轨道。常值字的任意旋转都固定它，包含长度一的情形。",
+      "clause": "ordinary-words-and-rotations",
+      "conclusion": "源空间包括普通项链的全部有序代表，代表之间的识别由目标后段的旋转关系处理。",
+      "definitions": "Words 用长度等于 n 的列表表示笛卡尔幂。按列表轮转得到的等价类对应普通项链。",
+      "dependencies": "正文第 2 页以旋转轨道定义普通项链，定义 2.3 明确规定循环群生成元为右移。",
+      "hypotheses": "长度为正时所有轮转都保持列表长度，G 的任一元素均可放在任何位置作为珠子颜色。",
+      "nonvacuity": "对任意群元素把它重复 n 次即可构造一个字。n 为正时其轨道保留该元素的颜色信息。",
+      "quantifiers": "长度为 n 的任意群元素序列都可作为有序字，全部旋转由生成元的各次幂作用。",
+      "scope_and_credit": "原问中的普通项链使用第 2 页的旋转关系。第七节允许的逐项左乘属于齐次项链关系。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度一时单位元是唯一合格字母。长度至少二时可把一对互逆群元素与若干单位元排在一起。",
+      "clause": "identity-words",
+      "conclusion": "单位元乘积字构成稳定子集，取其循环旋转轨道得到原文定义的单位元乘积项链。",
+      "definitions": "IdentityWords 同时要求列表长度为 n 和 List.prod 等于单位元，对应原文的 G₁ⁿ。",
+      "dependencies": "正文第 3 至 4 页定义 2.1 与 2.3 给出依序相乘、旋转封闭性和单位元乘积轨道。",
+      "hypotheses": "若分段乘积 uv 等于单位元，则 v=u⁻¹，从而 vu 也等于单位元。此论证适用于非交换群。",
+      "nonvacuity": "全单位元字在每个合格长度都满足乘积条件，至少有一个目标字以及相应的项链轨道。",
+      "quantifiers": "对所有长度为 n 的有序字按原顺序计算群乘积，并检查所有旋转继续满足同一条件。",
+      "scope_and_credit": "乘积取单位元是原作者在本问采用的条件，第八节的共轭封闭集合乘积是论文中的另一种推广。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度一时可令单字 [g] 对应 (g,[1])。平凡群时两侧各有一个元素，映射及其逆均唯一。",
+      "clause": "bijection-and-descent",
+      "conclusion": "映射 [a] ↦ (g,[b]) 与 (g,[b]) ↦ [e⁻¹(g,b)] 互逆，给出直接解释群阶因子的轨道双射。",
+      "definitions": "Equiv 指定互逆映射。取轨道后，值域的群坐标保留为标签，第二坐标取单位元乘积字的旋转轨道。",
+      "dependencies": "正文第 32 页第十节末段提出直接双射，定理 7.1 的相邻差分用于比较纤维和左乘轨道。",
+      "hypotheses": "旋转相容性使 e 及其逆都给出良定义的轨道映射，互素保证差分纤维可用等变截面拆分。",
+      "nonvacuity": "Equiv 带有逆及双边互逆条件，故每个群标签与每个单位元乘积字都能取到唯一输入。",
+      "quantifiers": "每个满足前提的有限群和长度须给出一个 Equiv，适用于全部输入字和所有目标群标签及单位元乘积字。",
+      "scope_and_credit": "作者提出项链轨道层面的构造。冻结稿以有序字上的互逆映射和旋转条件实现该要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零次旋转与整圈旋转皆作用为恒等。对周期字，映射及其逆使旋转稳定子在两侧一致。",
+      "clause": "rotation-equivariance",
+      "conclusion": "群标签在旋转时恒定，单位元乘积字同步轮转。将 e 的单射性用于旋转后的像可推出逆映射同样相容。",
+      "definitions": "右移与其逆向轮转生成同一循环作用，对生成元的所有幂要求相容，给出同样的轨道与等变性。",
+      "dependencies": "原文定义 2.3 固定右移作用。冻结目标用 List.rotate 及两个坐标的等式编码其全幂相容性。",
+      "hypotheses": "轮转保持长度，所以对每对 w、k，前提可由相应轮转字 v 实现。值域第二坐标的乘积条件也随旋转保持。",
+      "nonvacuity": "任何合格字和轮转次数均可代入前件，常值字在每个轮转点都提供满足前件的例子。",
+      "quantifiers": "对每对有序代表 w、v 和每个自然数 k 要求相容性，只要 v 是 w 经第 k 次列表轮转所得。",
+      "scope_and_credit": "第十节末段提出轨道构造，冻结稿的相容等式处理等价代表与逆映射下降到轨道的条件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "99b59a9d134cf61695cc124804265c0f9fa90514666344679d78c00d9161a76d",
+  "repository": "lean4human/L4H-20261211-202705-2B9D-DirectBijectionForCoprimeIdentityProductNecklaces",
+  "reviewer_operation": "site-review-aOpvPIiE_9bjd9WeHKo_de5WfpG3wM_iCxqRN7222eg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理详情与审核入口及冻结坐标同属 revision 4，管理详情的仓库提交链接指向同一 sourceRevision，管理版 Lean 文本逐字节等于冻结目标，SHA-256 与 targetDigest 一致。当前 form 和 targetRegistration.kind 均为 open-question，来源标签为 research-paper。原问引文的 origin.proposers、sourceYear 和定位已与固定清单及论文对读。固定 arXiv:2405.08937v4 PDF 的 SHA-256 与清单吻合，版面提取与所给文本一致。正文第 32 页第十节末段明确邀读者构造简单直接双射，承接第 2 至 4 页的有限群、正长度、有序乘积与循环旋转。定理 3.1 的互素特化给出数值相等。定理 7.1 的双射以旋转兼逐项左乘的齐次轨道为一侧，论文的证明止于该轨道双射。原问用普通旋转轨道并需构造群阶因子的拆分。第十一节首段另问二面体轨道。当前管理前三条引文分别登记原问、定义及计数、齐次项链结果。后两条作为普通背景，与冻结目标的范围相符。给定材料尚缺覆盖该目标的固定正式解答。中英题名和题面与冻结 README 一致。README 的假设段采用英文，管理详情的中文假设与英文同义。两语各 13 个题面公式与 4 个假设公式逐项对上原发布阶段 KaTeX 0.19.1 渲染记录中的无告警原串。相邻差分下，互素令差分字的旋转稳定子固定其每个提升，因而可选取旋转相容的截面，再由唯一左乘因子给出群标签。冻结目标验收该有序字双射及相容性，它和其逆都下降到原问所需的旋转轨道。",
+  "source_digest": "c3047305fa9a2c280e27cfa6afa4f8ba02efea26ba926590db8024efd16f96b2",
+  "target_id": "proposition"
+}
